@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PeakPoint – Promo Slides</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lora:ital,wght@0,400;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#0e0d0b;
+  --cream:#f0ebe0;
+  --red:#d93b2b;
+  --gold:#c9a84c;
+  --dim:#2e2c28;
+  --muted:#6e6a62;
+}
+
+html,body{
+  width:100%;height:100%;
+  overflow:hidden;
+  background:var(--bg);
+  font-family:'DM Sans',sans-serif;
+  color:var(--cream);
+  user-select:none;
+}
+
+/* ── SLIDES CONTAINER ── */
+.slides{
+  position:relative;
+  width:100%;height:100vh;
+}
+
+.slide{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:60px 48px;
+  text-align:center;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.55s ease, transform 0.55s ease;
+  transform:translateX(60px);
+}
+.slide.active{
+  opacity:1;pointer-events:all;transform:translateX(0);
+}
+.slide.exit-left{
+  opacity:0;transform:translateX(-60px);
+}
+
+/* ── SLIDE BACKGROUNDS ── */
+.slide-1{background:var(--cream);color:var(--bg);}
+.slide-2{background:var(--bg);}
+.slide-3{background:#1a0e0b;}
+.slide-4{background:var(--cream);color:var(--bg);}
+.slide-5{background:var(--bg);}
+.slide-6{background:var(--red);}
+
+/* lined paper on slide 1 */
+.slide-1::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(180deg,transparent,transparent 39px,#d8d2c5 39px,#d8d2c5 40px);
+  opacity:0.4;pointer-events:none;
+}
+
+/* ── TYPOGRAPHY ── */
+.eyebrow{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:11px;letter-spacing:5px;
+  color:var(--gold);margin-bottom:20px;
+}
+.slide-1 .eyebrow,.slide-4 .eyebrow{color:var(--red);}
+
+.big{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(72px,13vw,150px);
+  line-height:0.88;letter-spacing:-1px;
+}
+.accent{color:var(--red);}
+.slide-4 .accent,.slide-1 .accent{color:var(--red);}
+
+.sub{
+  font-family:'Lora',serif;
+  font-style:italic;
+  font-size:clamp(16px,2.2vw,22px);
+  line-height:1.6;
+  color:var(--muted);
+  max-width:540px;
+  margin-top:20px;
+}
+.slide-1 .sub{color:#7a7468;}
+.slide-4 .sub{color:#6a6560;}
+
+/* problem cards row */
+.cards{
+  display:flex;gap:16px;
+  flex-wrap:wrap;justify-content:center;
+  margin-top:32px;max-width:900px;
+}
+.card{
+  background:#161410;
+  border:1px solid #272420;
+  border-left:3px solid var(--red);
+  padding:20px 22px;
+  text-align:left;
+  flex:1;min-width:200px;max-width:260px;
+}
+.card-icon{font-size:26px;margin-bottom:10px;display:block;}
+.card-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:18px;letter-spacing:1px;
+  color:var(--gold);margin-bottom:6px;
+}
+.card-desc{font-size:13px;color:#888;line-height:1.5;}
+
+/* feature list slide 4 */
+.features{
+  display:flex;flex-direction:column;gap:18px;
+  margin-top:28px;max-width:500px;width:100%;
+  text-align:left;
+}
+.feat{
+  display:flex;gap:14px;align-items:flex-start;
+  padding:16px 18px;
+  background:#f7f2e8;
+  border-left:3px solid var(--red);
+}
+.feat .fi{font-size:22px;flex-shrink:0;margin-top:1px;}
+.feat-text strong{display:block;font-size:15px;font-weight:500;color:var(--bg);margin-bottom:2px;}
+.feat-text span{font-size:13px;color:#7a7468;}
+
+/* quote slide */
+.quote{
+  font-family:'Lora',serif;
+  font-style:italic;
+  font-size:clamp(28px,5vw,52px);
+  line-height:1.3;
+  max-width:680px;
+  color:var(--cream);
+}
+.quote em{color:var(--gold);font-style:normal;}
+
+/* CTA slide */
+.slide-6 .big{color:var(--cream);}
+.slide-6 .big .accent{color:var(--bg);}
+.slide-6 .sub{color:rgba(240,235,224,0.7);}
+.btn-cta{
+  display:inline-block;
+  background:var(--bg);
+  color:var(--cream);
+  font-family:'Bebas Neue',sans-serif;
+  font-size:18px;letter-spacing:3px;
+  padding:16px 48px;
+  border:none;cursor:pointer;
+  margin-top:36px;
+  position:relative;
+  transition:transform 0.2s;
+}
+.btn-cta::after{
+  content:'';position:absolute;
+  bottom:-5px;right:-5px;
+  width:100%;height:100%;
+  border:2px solid var(--gold);
+  pointer-events:none;
+}
+.btn-cta:hover{transform:translate(-3px,-3px);}
+
+/* ── VOICE-OVER BAR ── */
+.vo-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:rgba(14,13,11,0.95);
+  border-top:1px solid #1e1c18;
+  border-left:3px solid var(--red);
+  padding:12px 24px 14px;
+  display:flex;align-items:center;gap:14px;
+  backdrop-filter:blur(8px);
+  z-index:100;
+  transition:opacity 0.3s;
+}
+.vo-mic{
+  color:var(--red);font-size:16px;flex-shrink:0;
+  animation:blink 1.6s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+.vo-label{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:10px;letter-spacing:3px;color:var(--red);
+  flex-shrink:0;
+}
+.vo-text{
+  font-family:'Lora',serif;font-style:italic;
+  font-size:14px;color:var(--cream);flex:1;
+  transition:opacity 0.3s;
+}
+.vo-pause{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:10px;letter-spacing:2px;
+  color:var(--gold);flex-shrink:0;
+  background:#1a1713;padding:4px 10px;
+}
+
+/* ── NAVIGATION ── */
+.nav{
+  position:fixed;bottom:68px;left:0;right:0;
+  display:flex;justify-content:center;
+  align-items:center;gap:20px;
+  z-index:100;
+}
+.nav-btn{
+  background:none;border:1px solid #2a2820;
+  color:var(--muted);
+  font-family:'Bebas Neue',sans-serif;
+  font-size:13px;letter-spacing:2px;
+  padding:9px 20px;cursor:pointer;
+  transition:all 0.2s;
+}
+.nav-btn:hover{border-color:var(--gold);color:var(--gold);}
+.nav-btn:disabled{opacity:0.2;cursor:default;}
+.dots{display:flex;gap:8px;align-items:center;}
+.dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--dim);transition:all 0.3s;cursor:pointer;
+}
+.dot.on{background:var(--red);transform:scale(1.4);}
+
+/* ── SLIDE NUMBER ── */
+.slide-num{
+  position:fixed;top:24px;right:28px;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:11px;letter-spacing:3px;color:var(--dim);
+  z-index:100;
+}
+.slide-num span{color:var(--gold);}
+</style>
+</head>
+<body>
+
+<div class="slides" id="slides">
+
+  <!-- SLIDE 1: HOOK -->
+  <div class="slide slide-1 active">
+    <p class="eyebrow">PEAKPOINT · VOOR ONDERNEMERS</p>
+    <div class="big">Ken je<br>dit <span class="accent">gevoel?</span></div>
+    <p class="sub">Je runt je zaak, werkt keihard — maar de administratie achter de schermen? Die loopt altijd achter.</p>
+  </div>
+
+  <!-- SLIDE 2: PROBLEMEN -->
+  <div class="slide slide-2">
+    <p class="eyebrow">HET ECHTE LEVEN</p>
+    <div class="big" style="font-size:clamp(48px,8vw,90px);">Herken<br>jij dit?</div>
+    <div class="cards">
+      <div class="card">
+        <span class="card-icon">📂</span>
+        <div class="card-title">Papierberg</div>
+        <p class="card-desc">Dat ene document vind je nooit terug op het moment dat het telt.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">💸</span>
+        <div class="card-title">Boetes & deadlines</div>
+        <p class="card-desc">Factuur te laat verstuurd, BTW niet op tijd — kleine fouten, groot gevolg.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🤯</span>
+        <div class="card-title">ingewikkeld gedoe</div>
+        <p class="card-desc">BTW-aangifte, KVK-plichten, loonkosten… niemand legt het gewoon uit.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">😶</span>
+        <div class="card-title">Niemand die helpt</div>
+        <p class="card-desc">Je wil gewoon ondernemen — niet verzanden in formulieren en regels.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: CHAOS QUOTE -->
+  <div class="slide slide-3">
+    <p class="eyebrow">DE REALITEIT</p>
+    <p class="quote">"Ik wil gewoon<br>ondernemen.<br>Niet de hele dag<br><em>papieren invullen.</em>"</p>
+  </div>
+
+  <!-- SLIDE 4: OPLOSSING -->
+  <div class="slide slide-4">
+    <p class="eyebrow">WAT IK DOE</p>
+    <div class="big">Peak<span class="accent">Point</span></div>
+    <div class="features">
+      <div class="feat"><span class="fi">📁</span><div class="feat-text"><strong>Facturen & cashflow</strong><span>Altijd overzicht over wat er in en uit gaat.</span></div></div>
+      <div class="feat"><span class="fi">🔔</span><div class="feat-text"><strong>BTW & deadlines</strong><span>Nooit meer te laat, nooit meer boetes.</span></div></div>
+      <div class="feat"><span class="fi">💬</span><div class="feat-text"><strong>Uitleg in gewone taal</strong><span>Wat betekent die brief? Wat moet je doen? Wij leggen het uit.</span></div></div>
+      <div class="feat"><span class="fi">✅</span><div class="feat-text"><strong>Stap voor stap</strong><span>Van oprichting tot aangifte — wij loodsen je erdoorheen.</span></div></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: WIE BEN IK -->
+  <div class="slide slide-5">
+    <p class="eyebrow">WIE BEN IK</p>
+    <div class="big" style="font-size:clamp(42px,7vw,80px); max-width:700px;">Facturen &<br><span class="accent">finance.<br>Geregeld.</span></div>
+    <p class="sub" style="color:#aaa;">Ik werk in de financiële sector en help ondernemers korter op de bal te zitten — facturen, uitgaven, cashflow. Zodat jij je focust op je zaak, niet op de papierberg.</p>
+  </div>
+
+  <!-- SLIDE 6: CTA -->
+  <div class="slide slide-6">
+    <p class="eyebrow" style="color:rgba(240,235,224,0.5);">KLAAR?</p>
+    <div class="big">Stop<br>het <span class="accent">gedoe.</span></div>
+    <p class="sub">Jouw administratie, eindelijk geregeld. Zonder stress, zonder ingewikkeld gedoe.</p>
+    <button class="btn-cta">Begin vandaag gratis</button>
+  </div>
+
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav">
+  <button class="nav-btn" id="btnPrev" disabled>← VORIGE</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn" id="btnNext">VOLGENDE →</button>
+</div>
+
+<!-- SLIDE NUMBER -->
+<div class="slide-num"><span id="curNum">1</span> / 6</div>
+
+<!-- VOICE-OVER BAR -->
+<div class="vo-bar">
+  <div class="vo-mic">🎙</div>
+  <div class="vo-label">VO</div>
+  <div class="vo-text" id="voText">Ken je dit gevoel? ... Alles onder controle. ... Toch?</div>
+  <div class="vo-pause" id="voPause">⏸ 0.8s</div>
+</div>
+
+<script>
+const voiceData = [
+  { lines: ['Ken je dit gevoel?','Je runt je zaak, maar de admin loopt altijd achter.','... Toch?'], pause: '0.8s' },
+  { lines: ['De factuur die je te laat stuurde.','De BTW-aangifte die je bijna vergat.','De boete die je had kunnen voorkomen.'], pause: '0.6s' },
+  { lines: ['"Ik wil gewoon ondernemen."','Niet de hele dag formulieren invullen.','Dat verandert nu.'], pause: '1.0s' },
+  { lines: ['PeakPoint brengt alles op één plek.','Facturen, BTW, cashflow — in gewone taal.','Geen ingewikkeld gedoe. Geen stress. Gewoon geregeld.'], pause: '0.6s' },
+  { lines: ['Ik werk in de financiële sector.','Ik help ondernemers korter op de bal — facturen, cashflow, overzicht.','Zodat jij je focust op je zaak.'], pause: '0.7s' },
+  { lines: ['Stop het gedoe.','Begin vandaag — gratis.','PeakPoint. Eindelijk geordend.'], pause: '0.8s' },
+];
+
+const slideEls = document.querySelectorAll('.slide');
+const btnPrev  = document.getElementById('btnPrev');
+const btnNext  = document.getElementById('btnNext');
+const dotsEl   = document.getElementById('dots');
+const curNumEl = document.getElementById('curNum');
+const voTextEl = document.getElementById('voText');
+const voPauseEl= document.getElementById('voPause');
+
+let current = 0;
+let voTimer = null;
+let voIdx = 0;
+
+// build dots
+slideEls.forEach((_,i) => {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i===0?' on':'');
+  d.addEventListener('click', () => goTo(i));
+  dotsEl.appendChild(d);
+});
+
+function goTo(idx) {
+  if (idx < 0 || idx >= slideEls.length) return;
+  slideEls[current].classList.remove('active');
+  slideEls[current].classList.add('exit-left');
+  setTimeout(() => slideEls[current].classList.remove('exit-left'), 600);
+
+  current = idx;
+  slideEls[current].classList.add('active');
+
+  // dots
+  document.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('on', i===current));
+  curNumEl.textContent = current + 1;
+  btnPrev.disabled = current === 0;
+  btnNext.disabled = current === slideEls.length - 1;
+
+  // voice-over
+  clearInterval(voTimer);
+  voIdx = 0;
+  const data = voiceData[current];
+  voTextEl.style.opacity = '0';
+  setTimeout(() => {
+    voTextEl.textContent = data.lines[0];
+    voPauseEl.textContent = '⏸ ' + data.pause;
+    voTextEl.style.opacity = '1';
+  }, 200);
+  voTimer = setInterval(() => {
+    voIdx = (voIdx + 1) % data.lines.length;
+    voTextEl.style.opacity = '0';
+    setTimeout(() => {
+      voTextEl.textContent = data.lines[voIdx];
+      voTextEl.style.opacity = '1';
+    }, 200);
+  }, 3000);
+}
+
+btnPrev.addEventListener('click', () => goTo(current - 1));
+btnNext.addEventListener('click', () => goTo(current + 1));
+
+// keyboard
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(current + 1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   goTo(current - 1);
+});
+
+// click slide to advance
+document.getElementById('slides').addEventListener('click', e => {
+  if (!e.target.closest('button')) goTo(current + 1);
+});
+
+// init VO
+goTo(0);
+</script>
+</body>
+</html>
